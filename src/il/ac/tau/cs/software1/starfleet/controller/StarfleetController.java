@@ -1,5 +1,7 @@
 package il.ac.tau.cs.software1.starfleet.controller;
 
+import java.util.List;
+
 import il.ac.tau.cs.software1.starfleet.StarfleetReport;
 import il.ac.tau.cs.software1.starfleet.model.*;
 import il.ac.tau.cs.software1.starfleet.view.*;
@@ -19,29 +21,43 @@ public class StarfleetController {
 	public StarfleetController(Fleet fleet, StarfleetView view) {
 		this.fleet = fleet;
 		this.view = view;
-
-		// TODO (Question 13): add a listener to the fleet, and show the fleet in the view
-
+		this.fleet.addListener(() -> refresh());
+		refresh();
 		// TODO (Question 14): set the three callbacks of the view
+		view.setCommissionCallback((form) -> this.commission(form));
+		view.setDecommissionCallback((ship) -> this.decommission(ship));
+		view.setReportCallback(() -> this.report());
 	}
 
 	// Shows the current state of the fleet in the view: the ships, and the status line
 	public void refresh() {
-		// TODO (Question 13): implement
-	}
+		List<Spaceship> ships = fleet.getShips();
+		view.showShips(ships);
+		int totalShips = ships.size();
+		int totalCrew = StarfleetManager.getTotalNumberOfFleetCrewMembers(ships);
+		int totalCost = StarfleetManager.getTotalMaintenanceCost(ships);
+		view.showStatus("Ships: " + totalShips + " | Crew members: " + totalCrew + " | Annual maintenance cost: " + totalCost);
+		}
 
 	// The user filled the "Commission Ship" form
 	public void commission(ShipForm form) {
-		// TODO (Question 14): implement
+		if(form.name.isBlank() || form.name==null) {view.showError("A ship must have a name");}
+		else{
+		Spaceship ship = ShipFactory.create(form);
+		boolean added = fleet.add(ship);
+		if (!(added)) {view.showError("The fleet already has a ship named " + form.name);}
+		}
 	}
 
 	// The user asked to decommission the given ship (null if no ship was selected)
 	public void decommission(Spaceship ship) {
-		// TODO (Question 14): implement
+		if (ship == null) {view.showError("No ship is selected");}
+		else {fleet.remove(ship);}
 	}
 
 	// The user asked for the official fleet report
 	public void report() {
-		// TODO (Question 14): implement
+		String report = StarfleetReport.create(fleet.getShips());
+		view.showReport(report);
 	}
 }
