@@ -27,4 +27,11 @@ public class Bomber extends myBattleship {
 
 	// The number of technicians on the ship (between 0 and 5)
 	public int getNumberOfTechnicians() {return this.technicians;}
+
+	@Override
+	public String toString(){
+		String res = super.toString();
+		res += "\n" + "\t" + "NumberOfTechnicians=" + this.getNumberOfTechnicians();
+		return res;
+	}
 }

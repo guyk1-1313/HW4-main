@@ -26,4 +26,18 @@ public abstract class myBattleship extends mySpaceship {
         for(Weapon w : weapons) {result+=w.getAnnualMaintenanceCost();}
         return result;
     }
+
+    @Override
+    public String toString(){
+       String result = super.toString();
+       result += "\n" + "\t" + "WeaponArray=[";
+       if (this.getWeapon().size()>0) {
+        for(Weapon w : this.getWeapon()) {
+            result += w.toString() + ", ";
+        }
+        result = result.substring(0, result.length()-2);
+    }
+       return result + "]";
+
+    }
 }
